@@ -1,7 +1,7 @@
 {
   "source_url": "https://www.swuni114.co.kr/",
-  "updated_at": "2026-11-30T02:07:40+09:00",
-  "count": 568,
+  "updated_at": "2026-11-30T17:44:46+09:00",
+  "count": 564,
   "items": [
     {
       "category": "FCR 필링",
@@ -4340,54 +4340,6 @@
       "last_seen": "2026-11-30"
     },
     {
-      "category": "한정가 이벤트",
-      "name": "고우리 5cc 1회 한정가",
-      "list_price": 882000,
-      "sale_price": 490000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "한정가 이벤트",
-      "name": "셀르디엠 6cc 1회 한정가",
-      "list_price": 702000,
-      "sale_price": 390000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "한정가 이벤트",
-      "name": "올리지오 300샷 1회 한정가",
-      "list_price": 522000,
-      "sale_price": 290000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "한정가 이벤트",
-      "name": "올타이트 400샷 1회 한정가",
-      "list_price": 1062000,
-      "sale_price": 590000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "한정가 이벤트",
-      "name": "티타늄 60Kj 1회 한정가",
-      "list_price": 702000,
-      "sale_price": 390000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "한정가 이벤트",
-      "name": "힐로웨이브 2cc 1회 한정가",
-      "list_price": 522000,
-      "sale_price": 290000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
       "category": "화수목 이벤트",
       "name": "나비존 집중 케어 (나비존 스킨 보툴리눔 톡신 1cc + 쥬베룩 스킨 1cc)",
       "list_price": 160000,
@@ -4500,56 +4452,72 @@
       "last_seen": "2026-11-30"
     },
     {
-      "category": "🖤블프 특가🔥",
-      "name": "[BLACK RESET] 주름 보툴리눔 톡신(독일산) 1부위당",
-      "list_price": 63000,
-      "sale_price": 35000,
-      "first_seen": "2026-11-13",
+      "category": "🎄연말 한정가 이벤트",
+      "name": "고우리 5cc 1회 한정가",
+      "list_price": 882000,
+      "sale_price": 490000,
+      "first_seen": "2026-11-30",
       "last_seen": "2026-11-30"
     },
     {
-      "category": "🖤블프 특가🔥",
-      "name": "[거뭇거뭇 수염 BLACK OUT] 男 젠틀맥스 프로 플러스 얼굴 전체 (이마 제외) 3회 + 쿨링 진정팩",
-      "list_price": 522000,
-      "sale_price": 290000,
-      "first_seen": "2026-11-13",
+      "category": "🎄연말 한정가 이벤트",
+      "name": "덴서티 300샷 + 올타이트 300샷 1회 한정가",
+      "list_price": 1980000,
+      "sale_price": 1100000,
+      "first_seen": "2026-11-30",
       "last_seen": "2026-11-30"
     },
     {
-      "category": "🖤블프 특가🔥",
-      "name": "[블랙라벨 리프팅 1] 티타늄 리프팅 60kj + 턱 보툴리눔 톡신(국산)",
-      "list_price": 756000,
-      "sale_price": 420000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "🖤블프 특가🔥",
-      "name": "[블랙라벨 리프팅 2] 온다 리프팅 100,000J + 슈링크 유니버스 (울트라 F) 300샷",
-      "list_price": 970000,
-      "sale_price": 539000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "🖤블프 특가🔥",
-      "name": "[블랙잡티 클리어] 피코토닝 3회 + 제네시스 3회 + 진정 관리 3회",
-      "list_price": 630000,
-      "sale_price": 350000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "category": "🖤블프 특가🔥",
-      "name": "[블랙헤드 클리어] 프리미엄 아쿠아필 + MGF 재생 크라이오",
+      "category": "🎄연말 한정가 이벤트",
+      "name": "비타란 1cc + 물광 주사 1cc 1회 한정가",
       "list_price": 178000,
       "sale_price": 99000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30"
+    },
+    {
+      "category": "🎄연말 한정가 이벤트",
+      "name": "셀르디엠 6cc 1회 한정가",
+      "list_price": 702000,
+      "sale_price": 390000,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30"
+    },
+    {
+      "category": "🎄연말 한정가 이벤트",
+      "name": "소프웨이브 50샷 1회 한정가",
+      "list_price": 702000,
+      "sale_price": 390000,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30"
+    },
+    {
+      "category": "🎄연말 한정가 이벤트",
+      "name": "온다 10만줄 1회 한정가",
+      "list_price": 702000,
+      "sale_price": 390000,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30"
+    },
+    {
+      "category": "🎄연말 한정가 이벤트",
+      "name": "올타이트 300샷 1회 한정가",
+      "list_price": 882000,
+      "sale_price": 490000,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30"
+    },
+    {
+      "category": "🎄연말 한정가 이벤트",
+      "name": "힐로웨이브 2cc 1회 한정가",
+      "list_price": 522000,
+      "sale_price": 290000,
+      "first_seen": "2026-11-30",
       "last_seen": "2026-11-30"
     }
   ],
   "event_period": {
-    "start": "2026-11-01",
-    "end": "2026-11-30"
+    "start": "2026-12-01",
+    "end": "2026-12-31"
   }
 }
