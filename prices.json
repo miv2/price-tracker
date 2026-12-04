@@ -1,7 +1,7 @@
 {
   "source_url": "https://www.swuni114.co.kr/",
-  "updated_at": "2026-12-04T00:07:54+09:00",
-  "count": 564,
+  "updated_at": "2026-12-04T10:14:54+09:00",
+  "count": 565,
   "items": [
     {
       "category": "FCR 필링",
@@ -145,6 +145,14 @@
       "list_price": 3402000,
       "sale_price": 1890000,
       "first_seen": "2026-11-13",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "category": "게릴라 이벤트",
+      "name": "★~12/12 기간 한정★ 리쥬란 힐러 2cc + 콜라움120 2cc 1회 (당일 용량 중복 가능)",
+      "list_price": 350000,
+      "sale_price": 190000,
+      "first_seen": "2026-12-04",
       "last_seen": "2026-12-04"
     },
     {
