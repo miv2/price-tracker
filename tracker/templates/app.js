@@ -846,14 +846,32 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
   function renderRecent() {
     const sub = $("recentSub");
     const list = $("recentList");
+    const panel = $("recentPanel");
+    const emptyNote = $("recentEmptyNote");
+    const details = panel ? panel.querySelector("details") : null;
+    const hub = $("summaryHub");
     list.textContent = "";
 
     if (RECENT.baseline) {
+      if (hub) hub.classList.remove("recent-empty");
+      if (emptyNote) emptyNote.hidden = true;
+      if (details) details.hidden = false;
       sub.textContent = RECENT.date
         ? mmdd(RECENT.date) + " 기준 데이터를 저장했습니다. 다음 수집부터 변동이 표시됩니다."
         : "아직 수집 기록이 없습니다.";
       return;
     }
+
+    const empty = !RECENT.total;
+    if (hub) hub.classList.toggle("recent-empty", empty);
+    if (emptyNote) {
+      emptyNote.hidden = !empty;
+      emptyNote.textContent = empty
+        ? (RECENT.prev_date ? mmdd(RECENT.prev_date) : "직전") + " → " + mmdd(RECENT.date) + " 비교 · 변동 없음"
+        : "";
+    }
+    if (details) details.hidden = empty;
+    if (empty) return;
 
     sub.textContent = (RECENT.prev_date ? mmdd(RECENT.prev_date) : "직전") + " → " + mmdd(RECENT.date) + " 비교 · " + fmt(RECENT.total) + "건";
 
@@ -1081,6 +1099,7 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
       button.addEventListener("click", function () {
         state.category = value;
         renderTable();
+        syncCategoryChips(true);
         syncUrl(true);
       });
       chips.appendChild(button);
@@ -1122,6 +1141,7 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
         state.budget = option.value;
         renderTable();
         updateFilterDot();
+        syncBudgetChips(true);
         syncUrl(true);
       });
       strip.appendChild(button);
@@ -1345,10 +1365,19 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
     top.className = "event-line-top";
     const prices = document.createElement("span");
     prices.className = "event-prices";
+    const priceMeta = makeSpan("", "event-price-meta");
+    const rate = item.discount_rate !== undefined ? item.discount_rate : discountRate(item);
+    if (!compact && item.list_price > cur && rate !== null && rate > 0) {
+      const rateBadge = makeSpan("-" + rate + "%", "event-rate");
+      rateBadge.title = "정가 대비 " + rate + "% 할인";
+      rateBadge.setAttribute("aria-label", "정가 대비 " + rate + "% 할인");
+      priceMeta.appendChild(rateBadge);
+    }
     const listPrice = makeSpan("", "event-list-price");
     listPrice.textContent = item.list_price > cur ? displayWon(item.list_price) : "";
+    priceMeta.appendChild(listPrice);
     const salePrice = makeSpan(displayWon(cur), "event-sale-price");
-    prices.append(listPrice, salePrice);
+    prices.append(priceMeta, salePrice);
     const name = document.createElement("span");
     name.className = "event-name";
     const openHint = makeSpan("↗", "event-open");
