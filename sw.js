@@ -1,8 +1,8 @@
 /* 유앤아이의원 가격 추적 서비스 워커.
-   index.html을 만들 때 캐시 이름과 미리 받을 파일 목록(8842738b75, ["./", "./index.html", "./assets/style.css?v=dc5e1d0017", "./assets/app.js?v=dc5e1d0017", "./assets/vendor/chart.umd.min.js?v=dc5e1d0017", "./assets/data.js?v=06e2cfe38b", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./assets/first-visit-banner.jpg", "./assets/monthly-banner.jpg"])을
+   index.html을 만들 때 캐시 이름과 미리 받을 파일 목록(4777ecaf43, ["./", "./index.html", "./assets/style.css?v=dc5e1d0017", "./assets/app.js?v=dc5e1d0017", "./assets/vendor/chart.umd.min.js?v=dc5e1d0017", "./assets/data.js?v=689534e186", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./assets/first-visit-banner.jpg", "./assets/monthly-banner.jpg"])을
    채워 넣는다. 해시가 붙은 자산은 캐시에서 바로 쓰고, 페이지는 네트워크를 먼저 본다. */
-const CACHE = "price-tracker-8842738b75";
-const PRECACHE = ["./", "./index.html", "./assets/style.css?v=dc5e1d0017", "./assets/app.js?v=dc5e1d0017", "./assets/vendor/chart.umd.min.js?v=dc5e1d0017", "./assets/data.js?v=06e2cfe38b", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./assets/first-visit-banner.jpg", "./assets/monthly-banner.jpg"];
+const CACHE = "price-tracker-4777ecaf43";
+const PRECACHE = ["./", "./index.html", "./assets/style.css?v=dc5e1d0017", "./assets/app.js?v=dc5e1d0017", "./assets/vendor/chart.umd.min.js?v=dc5e1d0017", "./assets/data.js?v=689534e186", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./assets/first-visit-banner.jpg", "./assets/monthly-banner.jpg"];
 const OFFLINE_URL = "./";
 
 self.addEventListener("install", function (event) {
