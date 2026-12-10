@@ -1,7 +1,7 @@
 {
   "source_url": "https://www.swuni114.co.kr/",
-  "updated_at": "2026-12-10T02:49:43+09:00",
-  "count": 565,
+  "updated_at": "2026-12-10T15:28:20+09:00",
+  "count": 569,
   "items": [
     {
       "category": "FCR 필링",
@@ -941,6 +941,14 @@
     },
     {
       "category": "듀오타이트",
+      "name": "듀오타이트 1000샷 + 10000샷 1회",
+      "list_price": 1420000,
+      "sale_price": 790000,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10"
+    },
+    {
+      "category": "듀오타이트",
       "name": "듀오타이트 300샷 + 3000샷 1회",
       "list_price": 520000,
       "sale_price": 290000,
@@ -969,6 +977,14 @@
       "list_price": 2320000,
       "sale_price": 1290000,
       "first_seen": "2026-11-13",
+      "last_seen": "2026-12-10"
+    },
+    {
+      "category": "듀오타이트",
+      "name": "듀오타이트 800샷 + 8000샷 1회",
+      "list_price": 1170000,
+      "sale_price": 650000,
+      "first_seen": "2026-12-10",
       "last_seen": "2026-12-10"
     },
     {
@@ -3349,6 +3365,14 @@
     },
     {
       "category": "입고 연장 이벤트",
+      "name": "듀오타이트 1000샷 + 10000샷 1회",
+      "list_price": 1420000,
+      "sale_price": 790000,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10"
+    },
+    {
+      "category": "입고 연장 이벤트",
       "name": "듀오타이트 300샷 + 3000샷 1회",
       "list_price": 520000,
       "sale_price": 290000,
@@ -3377,6 +3401,14 @@
       "list_price": 2320000,
       "sale_price": 1290000,
       "first_seen": "2026-11-13",
+      "last_seen": "2026-12-10"
+    },
+    {
+      "category": "입고 연장 이벤트",
+      "name": "듀오타이트 800샷 + 8000샷 1회",
+      "list_price": 1170000,
+      "sale_price": 650000,
+      "first_seen": "2026-12-10",
       "last_seen": "2026-12-10"
     },
     {
