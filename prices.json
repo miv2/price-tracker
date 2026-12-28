@@ -1,7 +1,7 @@
 {
   "source_url": "https://www.swuni114.co.kr/",
-  "updated_at": "2026-12-28T00:35:55+09:00",
-  "count": 592,
+  "updated_at": "2026-12-28T15:59:10+09:00",
+  "count": 586,
   "items": [
     {
       "category": "FCR 필링",
@@ -101,34 +101,34 @@
     },
     {
       "category": "✨올타이트 리프팅",
-      "name": "올타이트 400샷 (얼굴) 1회",
+      "name": "올타이트 400샷 1회",
       "list_price": 1242000,
       "sale_price": 690000,
-      "first_seen": "2026-11-23",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "✨올타이트 리프팅",
-      "name": "올타이트 400샷 (얼굴) 3회",
+      "name": "올타이트 400샷 3회",
       "list_price": 3060000,
       "sale_price": 1700000,
-      "first_seen": "2026-11-23",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "✨올타이트 리프팅",
-      "name": "올타이트 600샷 (얼굴 + 목) 1회",
+      "name": "올타이트 600샷 1회",
       "list_price": 1710000,
       "sale_price": 950000,
-      "first_seen": "2026-11-23",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "✨올타이트 리프팅",
-      "name": "올타이트 600샷 (얼굴 + 목) 3회",
+      "name": "올타이트 600샷 3회",
       "list_price": 4050000,
       "sale_price": 2250000,
-      "first_seen": "2026-11-23",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
@@ -285,26 +285,10 @@
     },
     {
       "category": "기미&잡티&홍조",
-      "name": "루비 (단독) 10회",
-      "list_price": 2502000,
-      "sale_price": 1390000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-28"
-    },
-    {
-      "category": "기미&잡티&홍조",
-      "name": "루비 (단독) 1회",
-      "list_price": 360000,
-      "sale_price": 200000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-28"
-    },
-    {
-      "category": "기미&잡티&홍조",
-      "name": "루비 (단독) 5회",
-      "list_price": 1422000,
-      "sale_price": 790000,
-      "first_seen": "2026-11-13",
+      "name": "루비 fre + 크라이오 1회",
+      "list_price": 540000,
+      "sale_price": 300000,
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
@@ -2949,34 +2933,34 @@
     },
     {
       "category": "올타이트",
-      "name": "올타이트 400샷 (얼굴) 1회",
+      "name": "올타이트 400샷 1회",
       "list_price": 1242000,
       "sale_price": 690000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "올타이트",
-      "name": "올타이트 400샷 (얼굴) 3회",
+      "name": "올타이트 400샷 3회",
       "list_price": 3060000,
       "sale_price": 1700000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "올타이트",
-      "name": "올타이트 600샷 (얼굴 + 목) 1회",
+      "name": "올타이트 600샷 1회",
       "list_price": 1710000,
       "sale_price": 950000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "올타이트",
-      "name": "올타이트 600샷 (얼굴 + 목) 3회",
+      "name": "올타이트 600샷 3회",
       "list_price": 4050000,
       "sale_price": 2250000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
@@ -3461,34 +3445,34 @@
     },
     {
       "category": "입고 연장 이벤트",
-      "name": "올타이트 400샷 (얼굴) 1회",
+      "name": "올타이트 400샷 1회",
       "list_price": 1242000,
       "sale_price": 690000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "입고 연장 이벤트",
-      "name": "올타이트 400샷 (얼굴) 3회",
+      "name": "올타이트 400샷 3회",
       "list_price": 3060000,
       "sale_price": 1700000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "입고 연장 이벤트",
-      "name": "올타이트 600샷 (얼굴 + 목) 1회",
+      "name": "올타이트 600샷 1회",
       "list_price": 1710000,
       "sale_price": 950000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
       "category": "입고 연장 이벤트",
-      "name": "올타이트 600샷 (얼굴 + 목) 3회",
+      "name": "올타이트 600샷 3회",
       "list_price": 4050000,
       "sale_price": 2250000,
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     {
@@ -4024,38 +4008,6 @@
       "name": "첫방문고객) 피코토닝 1회 체험가",
       "list_price": 52000,
       "sale_price": 29000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-28"
-    },
-    {
-      "category": "콜라움",
-      "name": "콜라움120 4cc 1회",
-      "list_price": 450000,
-      "sale_price": 250000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-28"
-    },
-    {
-      "category": "콜라움",
-      "name": "콜라움120 4cc 3회",
-      "list_price": 1170000,
-      "sale_price": 650000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-28"
-    },
-    {
-      "category": "콜라움",
-      "name": "콜라움240 1vial",
-      "list_price": 450000,
-      "sale_price": 250000,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-28"
-    },
-    {
-      "category": "콜라움",
-      "name": "콜라움240 2vial",
-      "list_price": 750000,
-      "sale_price": 390000,
       "first_seen": "2026-11-13",
       "last_seen": "2026-12-28"
     },
