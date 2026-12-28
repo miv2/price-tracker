@@ -184,6 +184,7 @@ def _write_outputs(
         config.source_url,
         repo_url=config.repo_url,
         event_period=event_period,
+        aliases=config.aliases,
     )
 
     log.info(
@@ -219,7 +220,7 @@ def run(args: argparse.Namespace) -> int:
     _validate_against_previous(items, previous, config)
 
     history_rows = load_history(paths.history)
-    changes = changes_for_run(items, previous, history_rows, date)
+    changes = changes_for_run(items, previous, history_rows, date, config.aliases)
     if config.exclude_keywords:
         # 제외 설정을 바꿨을 때 기존 항목이 '종료'로 잘못 기록되지 않게 한다.
         changes.removed = [

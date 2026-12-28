@@ -938,6 +938,30 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
     return won(prev) + " → " + won(price) + " (" + diff + ")";
   }
 
+  function returnedLabel(change) {
+    return change && change.renamed ? "이름 변경" : "재등장";
+  }
+
+  function returnedFromText(change) {
+    if (!change || !change.renamed) return "";
+    const parts = [];
+    if (change.from_category && change.from_category !== change.category) {
+      parts.push(change.from_category);
+    }
+    if (change.from_name) parts.push(change.from_name);
+    return parts.join(" · ");
+  }
+
+  function returnedBadgeText(change) {
+    return returnedLabel(change) + " · " + mmdd(change.date);
+  }
+
+  function returnedTitle(change) {
+    const price = returnedPriceText(change);
+    const from = returnedFromText(change);
+    return from ? "이전 이름: " + from + " · " + price : price;
+  }
+
   function renderChangeList(list, changes, emptyText, showDate) {
     list.textContent = "";
     if (!changes.length) {
@@ -957,7 +981,9 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
 
       const kind = document.createElement("span");
       kind.className = "kind" + (change.kind === "decrease" ? " good" : change.kind === "increase" ? " bad" : "");
-      kind.textContent = labels[change.kind] || change.kind;
+      kind.textContent = change.kind === "returned"
+        ? returnedLabel(change)
+        : (labels[change.kind] || change.kind);
       btn.appendChild(kind);
 
       if (change.category) {
@@ -1246,9 +1272,9 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
     cell.appendChild(makeSpan(item.name, "name-text"));
     if (item.active && item.returned) {
       cell.appendChild(makeBadge(
-        "재등장 · " + mmdd(item.returned.date),
+        returnedBadgeText(item.returned),
         "returned",
-        returnedPriceText(item.returned)
+        returnedTitle(item.returned)
       ));
     }
     if (!item.active) cell.appendChild(makeBadge("종료"));
@@ -1393,7 +1419,8 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
     }
     if (item.active && item.returned) {
       line.appendChild(makeExtra(
-        "재등장 · " + mmdd(item.returned.date) + " · " + returnedPriceText(item.returned),
+        returnedLabel(item.returned) + " · " + mmdd(item.returned.date) + " · " +
+          returnedPriceText(item.returned),
         "returned"
       ));
     }
@@ -1688,8 +1715,14 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
     renderPackageCompare(item, peers);
     renderChartHistory(item, false);
     $("chartReturned").hidden = !item.returned;
-    $("chartReturned").textContent = item.returned
-      ? "최근 재등장 " + item.returned.date + " · " + returnedPriceText(item.returned) : "";
+    if (item.returned) {
+      const from = returnedFromText(item.returned);
+      $("chartReturned").textContent = "최근 " + returnedLabel(item.returned) + " " +
+        item.returned.date + " · " + returnedPriceText(item.returned) +
+        (from ? " · 이전 이름 " + from : "");
+    } else {
+      $("chartReturned").textContent = "";
+    }
     $("chartCollected").dateTime = last[0];
     $("chartCollected").textContent = last[0];
 
@@ -2421,6 +2454,10 @@ const DATA = typeof window !== "undefined" && window.__PRICE_DATA__
         withAlpha,
         won,
         returnedPriceText,
+        returnedLabel,
+        returnedFromText,
+        returnedBadgeText,
+        returnedTitle,
         mmdd
       };
     }

@@ -87,6 +87,94 @@ def test_returned_report_and_monthly_survive_same_day_reruns(tmp_path: Path):
     assert "### 재등장" not in (project / "CHANGES.md").read_text(encoding="utf-8")
 
 
+def load_payload(project: Path) -> dict:
+    data_js = (project / "assets/data.js").read_text(encoding="utf-8")
+    return json.loads(data_js.removeprefix("window.__PRICE_DATA__=").removesuffix(";"))
+
+
+def test_parenthetical_rename_is_recorded_as_returned_end_to_end(tmp_path: Path):
+    project = setup_project(tmp_path)
+    page = tmp_path / "page.html"
+    page.write_text(make_page(FIRST), encoding="utf-8")
+    assert run(project, page, "2026-11-13") == 0
+
+    renamed = [
+        (
+            category,
+            "피코토닝 1회 체험가 (이마 제외)" if name == "피코토닝 1회 체험가" else name,
+            sale,
+            regular,
+        )
+        for category, name, sale, regular in FIRST
+    ]
+    page.write_text(make_page(renamed), encoding="utf-8")
+    assert run(project, page, "2026-11-14") == 0
+    assert run(project, page, "2026-11-14") == 0  # 같은 날 재실행해도 중복되지 않는다.
+
+    changes = (project / "CHANGES.md").read_text(encoding="utf-8")
+    assert changes.count("### 재등장 (1건)") == 1
+    assert "이전 이름: **첫방문 이벤트** · 피코토닝 1회 체험가" in changes
+    assert "종료 전과 동일" in changes
+    assert "### 신규" not in changes and "### 종료" not in changes
+
+    payload = load_payload(project)
+    assert payload["recent"]["counts"] == {
+        "decrease": 0, "increase": 0, "new": 0, "returned": 1, "removed": 0,
+    }
+    items = {item["name"]: item for item in payload["items"]}
+    assert "피코토닝 1회 체험가" not in items
+    merged = items["피코토닝 1회 체험가 (이마 제외)"]
+    assert merged["points"] == [["2026-11-13", 29_000], ["2026-11-14", 29_000]]
+    assert merged["returned"]["renamed"] is True
+    assert merged["returned"]["from_name"] == "피코토닝 1회 체험가"
+
+
+def test_alias_rename_is_recorded_as_returned_end_to_end(tmp_path: Path):
+    project = setup_project(tmp_path)
+    config_path = project / "config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["renames"] = [
+        {
+            "category": "쁘띠 시술",
+            "from": "쥬베룩 2cc",
+            "to_category": "쁘띠 시술 리뉴얼",
+            "to": "쥬베룩 2cc 리뉴얼",
+        }
+    ]
+    config_path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+
+    page = tmp_path / "page.html"
+    page.write_text(make_page(FIRST), encoding="utf-8")
+    assert run(project, page, "2026-11-13") == 0
+
+    renamed = [
+        ("쁘띠 시술 리뉴얼", "쥬베룩 2cc 리뉴얼", 105_000, 178_000)
+        if name == "쥬베룩 2cc" else (category, name, sale, regular)
+        for category, name, sale, regular in FIRST
+    ]
+    page.write_text(make_page(renamed), encoding="utf-8")
+    assert run(project, page, "2026-11-14") == 0
+
+    changes = (project / "CHANGES.md").read_text(encoding="utf-8")
+    assert "### 재등장 (1건)" in changes
+    assert "이전 이름: **쁘띠 시술** · 쥬베룩 2cc" in changes
+    assert "종료 전 대비 +6,000원" in changes
+    assert "### 신규" not in changes and "### 종료" not in changes
+
+    payload = load_payload(project)
+    assert payload["recent"]["counts"] == {
+        "decrease": 0, "increase": 0, "new": 0, "returned": 1, "removed": 0,
+    }
+    items = {item["name"]: item for item in payload["items"]}
+    assert "쥬베룩 2cc" not in items
+    merged = items["쥬베룩 2cc 리뉴얼"]
+    assert merged["category"] == "쁘띠 시술 리뉴얼"
+    assert merged["points"] == [["2026-11-13", 99_000], ["2026-11-14", 105_000]]
+    assert merged["returned"]["renamed"] is True
+    assert merged["returned"]["from_category"] == "쁘띠 시술"
+    assert payload["monthly"][0]["counts"]["returned"] == 1
+
+
 def test_full_flow_baseline_then_changes(tmp_path: Path):
     project = setup_project(tmp_path)
     page1 = tmp_path / "day1.html"

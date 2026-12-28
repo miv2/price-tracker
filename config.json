@@ -6,5 +6,17 @@
   "timeout_seconds": 30,
   "retries": 3,
   "retry_delay_seconds": 5,
-  "repo_url": "https://github.com/miv2/price-tracker"
+  "repo_url": "https://github.com/miv2/price-tracker",
+  "renames": [
+    { "category": "리제반", "from": "리제반PN 1cc", "to_category": "비타란", "to": "비타란 1cc" },
+    { "category": "리제반", "from": "리제반PN 2cc", "to_category": "비타란", "to": "비타란 2cc" },
+    { "category": "리제반", "from": "리제반PN 6cc", "to_category": "비타란", "to": "비타란 6cc" },
+    { "category": "한정가 이벤트", "from": "고우리 5cc 1회 한정가", "to_category": "🎄연말 한정가 이벤트", "to": "고우리 5cc 1회 한정가" },
+    { "category": "한정가 이벤트", "from": "셀르디엠 6cc 1회 한정가", "to_category": "🎄연말 한정가 이벤트", "to": "셀르디엠 6cc 1회 한정가" },
+    { "category": "한정가 이벤트", "from": "힐로웨이브 2cc 1회 한정가", "to_category": "🎄연말 한정가 이벤트", "to": "힐로웨이브 2cc 1회 한정가" },
+    { "category": "베이지 듀얼토닝", "from": "베이직 듀얼토닝 + 비타민 관리 10회", "to_category": "베이직 듀얼토닝", "to": "베이직 듀얼토닝 + 비타민 관리 10회" },
+    { "category": "베이지 듀얼토닝", "from": "베이직 듀얼토닝 1회", "to_category": "베이직 듀얼토닝", "to": "베이직 듀얼토닝 1회" },
+    { "category": "스킨케어", "from": "플라필 or 밀크필 1회", "to": "플라필 1회" },
+    { "category": "스킨케어", "from": "플라필 or 밀크필 5회", "to": "플라필 5회" }
+  ]
 }

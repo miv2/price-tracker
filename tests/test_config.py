@@ -77,3 +77,49 @@ def test_invalid_json_raises(tmp_path: Path):
     path.write_text("{not json", encoding="utf-8")
     with pytest.raises(ConfigError):
         load_config(path)
+
+
+def test_reads_renames_as_aliases(tmp_path: Path):
+    path = write_config(
+        tmp_path,
+        {
+            "renames": [
+                {
+                    "category": "리제반",
+                    "from": "리제반PN 1cc",
+                    "to_category": "비타란",
+                    "to": "비타란 1cc",
+                },
+                {"category": "스킨케어", "from": "플라필 or 밀크필 1회", "to": "플라필 1회"},
+            ]
+        },
+    )
+    config = load_config(path)
+    assert config.renames[0].from_category == "리제반"
+    assert config.renames[0].to_category == "비타란"
+    assert config.aliases == {
+        ("리제반", "리제반PN 1cc"): ("비타란", "비타란 1cc"),
+        ("스킨케어", "플라필 or 밀크필 1회"): ("스킨케어", "플라필 1회"),
+    }
+    assert Config().aliases == {}
+
+
+@pytest.mark.parametrize(
+    "renames",
+    [
+        "not-a-list",
+        ["not-an-object"],
+        [{"category": "A", "from": "old", "to_category": "B"}],
+        [{"category": "A", "from": "old", "to": "new", "to_category": 1}],
+        [{"category": "A", "from": "", "to": "new"}],
+        [{"category": "A", "from": "same", "to": "same"}],
+        [
+            {"category": "A", "from": "old", "to": "new"},
+            {"category": "A", "from": "old", "to": "other"},
+        ],
+    ],
+)
+def test_invalid_renames_raise(tmp_path: Path, renames: object):
+    path = write_config(tmp_path, {"renames": renames})
+    with pytest.raises(ConfigError):
+        load_config(path)

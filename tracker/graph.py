@@ -13,10 +13,15 @@ import json
 from pathlib import Path
 
 from .changes import (
+    AliasMap,
+    Key,
     Payload,
     build_history_changes,
     build_monthly_summary,
     build_recent_changes,
+    canonicalize_rows,
+    rename_map_from_events,
+    resolve_key,
     snapshot_dates,
 )
 from .history import group_by_item
@@ -80,23 +85,61 @@ def build_item_entries(rows: list[PriceRow], active_items: list[Item]) -> list[P
     return items
 
 
+def _collect_rename_map(
+    rows: list[PriceRow],
+    events: list[Payload],
+    aliases: AliasMap | None,
+) -> dict[Key, Key]:
+    """이벤트와 명시 별칭에서 이전 키 → 새 키 매핑을 만든다."""
+    renames = rename_map_from_events(events)
+    if aliases:
+        keys = {(row["category"], row["name"]) for row in rows}
+        for old_key in aliases:
+            target = resolve_key(old_key, aliases)
+            if old_key in keys and target in keys and old_key != target:
+                renames[old_key] = target
+    return renames
+
+
+def _remap_event_indices(
+    events: list[Payload],
+    items: list[Payload],
+    renames: dict[Key, Key],
+) -> None:
+    """이력 행을 합친 뒤 이벤트가 가리키는 항목 위치를 다시 맞춘다."""
+    index = {(entry["category"], entry["name"]): i for i, entry in enumerate(items)}
+    for event in events:
+        key = resolve_key((event["category"], event["name"]), renames)
+        event["index"] = index.get(key, -1)
+
+
 def build_payload(
     rows: list[PriceRow],
     active_items: list[Item],
     source_url: str,
     repo_url: str = "",
     event_period: tuple[str, str] | None = None,
+    aliases: AliasMap | None = None,
 ) -> Payload:
     """그래프 페이지가 쓰는 JSON 데이터를 만든다.
 
     종료된 항목도 지난 이력을 볼 수 있도록 남기고 ``active``로 구분한다.
+    이름이 바뀐 항목은 이전 이름의 이력을 새 항목으로 합쳐 차트를 잇는다.
     """
-    items = build_item_entries(rows, active_items)
+    raw_items = build_item_entries(rows, active_items)
     dates = snapshot_dates(rows)
-    events = build_history_changes(rows, items)
+    events = build_history_changes(rows, raw_items, aliases)
+    renames = _collect_rename_map(rows, events, aliases)
+    chart_rows = canonicalize_rows(rows, renames)
+    items = build_item_entries(chart_rows, active_items) if renames else raw_items
+    if renames:
+        _remap_event_indices(events, items, renames)
     for event in events:
-        if event["kind"] == "returned":
-            items[event["index"]]["returned"] = event
+        if event["kind"] != "returned":
+            continue
+        index = event["index"]
+        if 0 <= index < len(items):
+            items[index]["returned"] = event
 
     return {
         "source_url": source_url,
@@ -109,8 +152,8 @@ def build_payload(
         "first_date": dates[0] if dates else None,
         "last_date": dates[-1] if dates else None,
         "active_count": sum(1 for entry in items if entry["active"]),
-        "recent": build_recent_changes(rows, events),
-        "monthly": build_monthly_summary(rows, events),
+        "recent": build_recent_changes(chart_rows, events),
+        "monthly": build_monthly_summary(chart_rows, events),
         "items": items,
     }
 
@@ -241,8 +284,9 @@ def write_graph(
     template_path: Path = TEMPLATE_PATH,
     repo_url: str = "",
     event_period: tuple[str, str] | None = None,
+    aliases: AliasMap | None = None,
 ) -> None:
-    payload = build_payload(rows, active_items, source_url, repo_url, event_period)
+    payload = build_payload(rows, active_items, source_url, repo_url, event_period, aliases)
     assets = load_assets(template_path.parent)
     assets_dir = path.parent / ASSET_DIR_NAME
 

@@ -219,6 +219,98 @@ def test_repeated_return_uses_most_recent_price_and_unchanged_return_counts():
     assert payload["recent"]["items"][0]["prev"] == 12_000
 
 
+def test_parenthetical_rename_counts_as_returned_and_keeps_chart_history():
+    rows = [
+        history_row("2026-12-27", "올타이트 400샷 (얼굴) 1회", 690_000, category="올타이트"),
+        history_row("2026-12-28", "올타이트 400샷 1회", 690_000, category="올타이트"),
+    ]
+    item = Item("올타이트", "올타이트 400샷 1회", None, 690_000)
+    payload = build_payload(rows, [item], "")
+
+    # 이전 이름의 항목이 따로 남지 않고 새 이름의 차트로 합쳐진다.
+    items = {entry["name"]: entry for entry in payload["items"]}
+    assert set(items) == {"올타이트 400샷 1회"}
+    merged = items["올타이트 400샷 1회"]
+    assert merged["active"] is True
+    assert merged["points"] == [
+        ["2026-12-27", 690_000],
+        ["2026-12-28", 690_000],
+    ]
+
+    recent = payload["recent"]
+    assert recent["counts"] == {"decrease": 0, "increase": 0, "new": 0, "returned": 1, "removed": 0}
+    change = recent["items"][0]
+    assert change["kind"] == "returned"
+    assert change["renamed"] is True
+    assert change["from_category"] == "올타이트"
+    assert change["from_name"] == "올타이트 400샷 (얼굴) 1회"
+    assert payload["items"][change["index"]]["name"] == "올타이트 400샷 1회"
+    assert merged["returned"] == change
+    assert payload["monthly"][0]["counts"]["returned"] == 1
+    assert payload["monthly"][0]["counts"]["new"] == 0
+    assert payload["monthly"][0]["counts"]["removed"] == 0
+
+
+def test_alias_rename_merges_cross_category_history_and_remaps_old_events():
+    rows = [
+        history_row("2026-11-22", "리제반PN 1cc", 99_000, category="리제반"),
+        history_row("2026-11-23", "비타란 1cc", 109_000, category="비타란"),
+    ]
+    aliases = {("리제반", "리제반PN 1cc"): ("비타란", "비타란 1cc")}
+    item = Item("비타란", "비타란 1cc", None, 109_000)
+    payload = build_payload(rows, [item], "", aliases=aliases)
+
+    assert len(payload["items"]) == 1
+    merged = payload["items"][0]
+    assert (merged["category"], merged["name"]) == ("비타란", "비타란 1cc")
+    assert merged["points"] == [["2026-11-22", 99_000], ["2026-11-23", 109_000]]
+    assert merged["all_time_low"] == 99_000
+    assert merged["active"] is True
+
+    recent = payload["recent"]
+    assert recent["counts"]["returned"] == 1
+    assert recent["counts"]["new"] == recent["counts"]["removed"] == 0
+    change = recent["items"][0]
+    assert change["renamed"] is True
+    assert (change["from_category"], change["from_name"]) == ("리제반", "리제반PN 1cc")
+    assert (change["prev"], change["price"], change["delta"]) == (99_000, 109_000, 10_000)
+    assert change["index"] == 0
+    assert merged["returned"] == change
+    assert payload["monthly"][0]["top_decreases"] == []
+
+
+def test_old_events_after_rename_point_to_merged_item():
+    rows = [
+        history_row("2026-11-21", "리제반PN 1cc", 110_000, category="리제반"),
+        history_row("2026-11-22", "리제반PN 1cc", 99_000, category="리제반"),
+        history_row("2026-11-23", "비타란 1cc", 109_000, category="비타란"),
+    ]
+    aliases = {("리제반", "리제반PN 1cc"): ("비타란", "비타란 1cc")}
+    payload = build_payload(rows, [Item("비타란", "비타란 1cc", None, 109_000)], "", aliases=aliases)
+
+    assert len(payload["items"]) == 1
+    events = payload["monthly"][0]["events"]
+    decreases = [event for event in events if event["kind"] == "decrease"]
+    returned = [event for event in events if event["kind"] == "returned"]
+    assert len(decreases) == 1 and decreases[0]["name"] == "리제반PN 1cc"
+    assert decreases[0]["index"] == 0
+    assert len(returned) == 1 and returned[0]["renamed"] is True
+    assert returned[0]["index"] == 0
+
+
+def test_alias_merge_history_without_same_day_transition():
+    rows = [
+        history_row("2026-11-22", "old", 10_000, category="A"),
+        history_row("2026-11-23", "other", 5_000, category="B"),
+        history_row("2026-11-24", "new", 10_000, category="B"),
+    ]
+    aliases = {("A", "old"): ("B", "new")}
+    payload = build_payload(rows, [Item("B", "new", None, 10_000)], "", aliases=aliases)
+    items = {entry["name"]: entry for entry in payload["items"]}
+    assert "old" not in items
+    assert items["new"]["points"] == [["2026-11-22", 10_000], ["2026-11-24", 10_000]]
+
+
 def test_render_leaves_only_the_skeleton():
     html = render_html()
     assert "가격 추이" in html

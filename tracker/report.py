@@ -85,8 +85,16 @@ def build_entry(changes: ChangeSet, date: str, bulk_threshold: int = 10) -> str:
         lines.extend([f"### 재등장 ({len(changes.returned)}건)", ""])
         for change in changes.returned:
             comparison = "종료 전과 동일" if change.delta == 0 else f"종료 전 대비 {change.delta:+,}원"
+            previous = ""
+            if change.renamed:
+                old_label = (
+                    f"**{_escape(change.from_category or '')}** · "
+                    f"{_escape(change.from_name or '')}"
+                )
+                previous = f" (이전 이름: {old_label})"
             lines.append(
-                f"- 재등장: {_label(change)} — 마지막 확인가 {format_won(change.old_price)} → "
+                f"- 재등장: {_label(change)}{previous} — 마지막 확인가 "
+                f"{format_won(change.old_price)} → "
                 f"{format_won(change.new_price)} ({comparison})"
             )
         lines.append("")

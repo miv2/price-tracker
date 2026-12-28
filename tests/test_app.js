@@ -85,6 +85,35 @@ test("returnedPriceText() - 재등장 전후 가격과 동일·인하·인상을
   assert.equal(app.returnedPriceText({ prev: 10000, price: 12000, delta: 2000 }), "10,000원 → 12,000원 (종료 전 대비 +2,000원)");
 });
 
+test("returnedLabel()/returnedBadgeText()/returnedTitle() - 이름 변경 메타데이터를 표시한다", () => {
+  const plain = { prev: 10000, price: 10000, delta: 0, date: "2026-11-16" };
+  assert.equal(app.returnedLabel(plain), "재등장");
+  assert.equal(app.returnedBadgeText(plain), "재등장 · 11.16");
+  assert.equal(app.returnedTitle(plain), "10,000원 → 10,000원 (종료 전과 동일)");
+  assert.equal(app.returnedFromText(plain), "");
+
+  const renamed = {
+    prev: 99000,
+    price: 109000,
+    delta: 10000,
+    date: "2026-11-23",
+    renamed: true,
+    category: "비타란",
+    from_category: "리제반",
+    from_name: "리제반PN 1cc"
+  };
+  assert.equal(app.returnedLabel(renamed), "이름 변경");
+  assert.equal(app.returnedBadgeText(renamed), "이름 변경 · 11.23");
+  assert.equal(app.returnedFromText(renamed), "리제반 · 리제반PN 1cc");
+  assert.equal(
+    app.returnedTitle(renamed),
+    "이전 이름: 리제반 · 리제반PN 1cc · 99,000원 → 109,000원 (종료 전 대비 +10,000원)"
+  );
+
+  const sameCategory = { renamed: true, category: "이벤트", from_category: "이벤트", from_name: "A" };
+  assert.equal(app.returnedFromText(sameCategory), "A");
+});
+
 test("vatPrice()/displayWon() - VAT 포함 모드에서 10%를 원 단위로 반올림한다", () => {
   assert.equal(app.vatPrice(29000), 31900);
   assert.equal(app.vatPrice(10005), 11006); // 11,005.5원 반올림

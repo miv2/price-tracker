@@ -17,10 +17,16 @@ class Change:
     name: str
     old_price: int | None
     new_price: int | None
+    from_category: str | None = None
+    from_name: str | None = None
 
     @property
     def key(self) -> tuple[str, str]:
         return (self.category, self.name)
+
+    @property
+    def renamed(self) -> bool:
+        return self.from_category is not None and self.from_name is not None
 
     @property
     def delta(self) -> int | None:

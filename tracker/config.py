@@ -14,6 +14,24 @@ class ConfigError(Exception):
 
 
 @dataclass(frozen=True)
+class Rename:
+    """이름이 바뀐 항목을 같은 상품으로 잇는 설정."""
+
+    from_category: str
+    from_name: str
+    to_category: str
+    to_name: str
+
+    @property
+    def from_key(self) -> tuple[str, str]:
+        return (self.from_category, self.from_name)
+
+    @property
+    def to_key(self) -> tuple[str, str]:
+        return (self.to_category, self.to_name)
+
+
+@dataclass(frozen=True)
 class Config:
     """수집·비교 동작에 필요한 설정값."""
 
@@ -25,6 +43,12 @@ class Config:
     retries: int = 3
     retry_delay_seconds: float = 5.0
     repo_url: str = ""
+    renames: tuple[Rename, ...] = ()
+
+    @property
+    def aliases(self) -> dict[tuple[str, str], tuple[str, str]]:
+        """이전 키에서 새 키로 가는 이름 변경 매핑."""
+        return {rename.from_key: rename.to_key for rename in self.renames}
 
 
 def _as_int(data: dict[str, object], key: str, default: int, minimum: int, maximum: int | None = None) -> int:
@@ -42,6 +66,54 @@ def _as_number(data: dict[str, object], key: str, default: float) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ConfigError(f"config.json의 '{key}' 값은 숫자여야 합니다.")
     return float(value)
+
+
+def _parse_renames(data: dict[str, object]) -> tuple[Rename, ...]:
+    raw = data.get("renames", [])
+    if not isinstance(raw, list):
+        raise ConfigError("config.json의 'renames'는 목록이어야 합니다.")
+
+    renames: list[Rename] = []
+    seen: set[tuple[str, str]] = set()
+    for index, entry in enumerate(raw, 1):
+        if not isinstance(entry, dict):
+            raise ConfigError(f"config.json의 renames {index}번째 항목은 객체여야 합니다.")
+        category = entry.get("category")
+        from_name = entry.get("from")
+        to_name = entry.get("to")
+        to_category = entry.get("to_category", category)
+        if not (
+            isinstance(category, str)
+            and isinstance(from_name, str)
+            and isinstance(to_name, str)
+            and isinstance(to_category, str)
+        ):
+            raise ConfigError(
+                f"config.json의 renames {index}번째 항목에는 "
+                "'category', 'from', 'to'와 선택적 'to_category' 문자열이 필요합니다."
+            )
+        category = category.strip()
+        from_name = from_name.strip()
+        to_name = to_name.strip()
+        to_category = to_category.strip()
+        if not (category and from_name and to_name and to_category):
+            raise ConfigError(
+                f"config.json의 renames {index}번째 항목에는 "
+                "'category', 'from', 'to'와 선택적 'to_category' 문자열이 필요합니다."
+            )
+        rename = Rename(
+            from_category=category,
+            from_name=from_name,
+            to_category=to_category,
+            to_name=to_name,
+        )
+        if rename.from_key == rename.to_key:
+            raise ConfigError(f"config.json의 renames {index}번째 항목은 이전 이름과 새 이름이 같습니다.")
+        if rename.from_key in seen:
+            raise ConfigError(f"config.json의 renames에 같은 이전 항목이 두 번 있습니다: {rename.from_name}")
+        seen.add(rename.from_key)
+        renames.append(rename)
+    return tuple(renames)
 
 
 def load_config(path: Path) -> Config:
@@ -102,4 +174,5 @@ def load_config(path: Path) -> Config:
         retries=_as_int(data, "retries", defaults.retries, minimum=0, maximum=10),
         retry_delay_seconds=retry_delay,
         repo_url=repo_url,
+        renames=_parse_renames(data),
     )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tracker.changes import apply_renames
 from tracker.compare import detect_changes
 from tracker.models import Item
 from tracker.report import HEADER, build_entry, ensure_changes_file
@@ -68,6 +69,23 @@ def test_returned_report_shows_previous_price_and_equal_price():
         assert "마지막 확인가 10,000원 → " in entry
         assert expected in entry
         assert "### 신규" not in entry
+
+
+def test_renamed_return_report_shows_previous_name():
+    raw = detect_changes(
+        [item("리제반", "리제반PN 1cc", 99_000)],
+        [item("비타란", "비타란 1cc", 109_000)],
+    )
+    changes = apply_renames(raw, {("리제반", "리제반PN 1cc"): ("비타란", "비타란 1cc")})
+    entry = build_entry(changes, "2026-11-23")
+
+    assert "재등장 1건" in entry
+    assert "### 재등장 (1건)" in entry
+    assert "**비타란** · 비타란 1cc" in entry
+    assert "이전 이름: **리제반** · 리제반PN 1cc" in entry
+    assert "종료 전 대비 +10,000원" in entry
+    assert "### 신규" not in entry
+    assert "### 종료" not in entry
 
 
 def test_escapes_markdown_specials_in_names():
